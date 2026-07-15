@@ -9,15 +9,21 @@ class Solution:
         # y_pred: predicted probabilities
         # Hint: add a small epsilon (1e-7) to y_pred to avoid log(0)
         # return round(your_answer, 4)
-        loss = -np.mean(y_true*np.log(y_pred) + (1-y_true)* np.log(1-y_pred))
+        total = 0
+        epsilon = 1e-7
 
-        return np.round(loss,4)
+        for i in range(len(y_pred)):
+            total += (y_true[i]*np.log(y_pred[i] + epsilon) + ((1-y_true[i])*np.log(1-y_pred[i] + epsilon)))
+
+        return round(-total/len(y_pred),4)
 
     def categorical_cross_entropy(self, y_true: NDArray[np.float64], y_pred: NDArray[np.float64]) -> float:
         # y_true: one-hot encoded true labels (shape: n_samples x n_classes)
         # y_pred: predicted probabilities (shape: n_samples x n_classes)
         # Hint: add a small epsilon (1e-7) to y_pred to avoid log(0)
         # return round(your_answer, 4)
+
+        epsilon = 1e-7
         loss = -np.mean(np.sum(y_true*np.log(y_pred),
         axis = 1))
 
